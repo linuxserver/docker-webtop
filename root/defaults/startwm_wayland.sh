@@ -91,6 +91,16 @@ if [ "${PELORUS,,}" == "true" ]; then
   export QT_LINUX_ACCESSIBILITY_ALWAYS_ON=1
   export GTK_MODULES=gail:atk-bridge
 fi
+if [[ -z "${LC_ALL:-}" ]]; then
+  KDE_LANG=$(kreadconfig6 --file plasma-localerc --group Formats --key LANG)
+  KDE_LANGUAGE=$(kreadconfig6 --file plasma-localerc --group Translations --key LANGUAGE)
+  if [[ -n "${KDE_LANG}" ]]; then
+    export LANG="${KDE_LANG}"
+  fi
+  if [[ -n "${KDE_LANGUAGE}" ]]; then
+    export LANGUAGE="${KDE_LANGUAGE}"
+  fi
+fi
 
 # Plasma environment scripts
 for ENV_SCRIPT in /etc/xdg/plasma-workspace/env/*.sh "${HOME}"/.config/plasma-workspace/env/*.sh; do
