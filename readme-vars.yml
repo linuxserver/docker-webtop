@@ -134,6 +134,7 @@ init_diagram: |
   "webtop:latest" <- Base Images
 # changelog
 changelogs:
+  - {date: "01.12.26:", desc: "Fix Chromium desktop entries dropping launch arguments. Pass saved language to KDE Wayland sessions."}
   - {date: "16.11.26:", desc: "Announce transition of latest tag to alpine-xfce."}
   - {date: "02.10.26:", desc: "Quality of life upgrades for KDE, MATE, and Xfce. Install base packages for flavors initialize KDE sessions properly."}
   - {date: "21.09.26:", desc: "Updates for Selkies v2, add x11 init for ubuntu-kde, show ubuntu-lxqt branch."}
