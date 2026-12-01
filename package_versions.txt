@@ -25,9 +25,9 @@ bash                                                                          5.
 bash-completion                                                               1:2.16.0-8build1                              deb                         
 bc                                                                            1.07.1-4build1                                deb                         
 bcrypt                                                                        5.0.0                                         python                      
-binutils                                                                      2.46-3ubuntu2                                 deb                         
-binutils-common                                                               2.46-3ubuntu2                                 deb                         
-binutils-x86-64-linux-gnu                                                     2.46-3ubuntu2                                 deb                         
+binutils                                                                      2.46-3ubuntu2.1                               deb                         
+binutils-common                                                               2.46-3ubuntu2.1                               deb                         
+binutils-x86-64-linux-gnu                                                     2.46-3ubuntu2.1                               deb                         
 blinker                                                                       1.9.0                                         python                      
 breeze-cursor-theme                                                           4:6.6.5-0ubuntu0.1                            deb                         
 bsdextrautils                                                                 2.41.3-3ubuntu2.2                             deb                         
@@ -37,8 +37,8 @@ ca-certificates                                                               20
 catatonit                                                                     0.2.1-2build1                                 deb                         
 certifi                                                                       2026.11.20                                    python                      
 cffi                                                                          2.1.1                                         python                      
-chromium                                                                      156.0.8078.108-1xtradeb1.2604.1               deb                         
-chromium-common                                                               156.0.8078.108-1xtradeb1.2604.1               deb                         
+chromium                                                                      156.0.8078.114-1xtradeb1.2604.1               deb                         
+chromium-common                                                               156.0.8078.114-1xtradeb1.2604.1               deb                         
 click                                                                         8.5.1                                         python                      
 cloud.google.com/go/auth                                                      v0.24.1                                       go-module                   
 cloud.google.com/go/auth/oauth2adapt                                          v0.3.0                                        go-module                   
@@ -48,7 +48,6 @@ cloud.google.com/go/longrunning                                               v1
 cmake                                                                         4.2.3-2ubuntu2                                deb                         
 cmake-data                                                                    4.2.3-2ubuntu2                                deb                         
 code.cloudfoundry.org/clock                                                   v1.60.0                                       go-module                   
-connectrpc.com/connect                                                        v1.19.1                                       go-module                   
 console-data                                                                  2:1.12-10                                     deb                         
 console-setup                                                                 1.237ubuntu3.1                                deb                         
 console-setup-linux                                                           1.237ubuntu3.1                                deb                         
@@ -93,9 +92,9 @@ distro-info-data                                                              20
 dmidecode                                                                     3.6-2ubuntu1                                  deb                         
 dnspython                                                                     2.9.2                                         python                      
 docker-buildx-plugin                                                          0.39.1-1~ubuntu.26.04~resolute                deb                         
-docker-ce                                                                     5:29.10.0-1~ubuntu.26.04~resolute             deb                         
-docker-ce-cli                                                                 5:29.10.0-1~ubuntu.26.04~resolute             deb                         
-docker-compose-plugin                                                         5.8.0-1~ubuntu.26.04~resolute                 deb                         
+docker-ce                                                                     5:29.10.1-1~ubuntu.26.04~resolute             deb                         
+docker-ce-cli                                                                 5:29.10.1-1~ubuntu.26.04~resolute             deb                         
+docker-compose-plugin                                                         5.8.1-1~ubuntu.26.04~resolute                 deb                         
 dpkg                                                                          1.23.7ubuntu1                                 deb                         
 dunst                                                                         1.12.2-1build1                                deb                         
 e2fsprogs                                                                     1.47.2-3ubuntu4                               deb                         
@@ -239,11 +238,11 @@ github.com/digitorus/timestamp                                                v0
 github.com/dimchansky/utfbom                                                  v1.1.1                                        go-module                   
 github.com/distribution/reference                                             v0.6.0                                        go-module  (+4 duplicates)  
 github.com/docker/buildx                                                      v0.39.1                                       go-module                   
-github.com/docker/cli                                                         v29.10.0+incompatible                         go-module                   
+github.com/docker/cli                                                         v29.10.1+incompatible                         go-module                   
 github.com/docker/cli                                                         v29.9.3+incompatible                          go-module                   
 github.com/docker/cli-docs-tool                                               v0.11.0                                       go-module  (+1 duplicate)   
 github.com/docker/cli/cmd/docker                                              UNKNOWN                                       go-module                   
-github.com/docker/compose/v5                                                  v5.8.0                                        go-module                   
+github.com/docker/compose/v5                                                  v5.8.1                                        go-module                   
 github.com/docker/distribution                                                v2.8.3+incompatible                           go-module                   
 github.com/docker/docker                                                      v28.5.2+incompatible                          go-module                   
 github.com/docker/docker-credential-helpers                                   v0.9.9                                        go-module  (+1 duplicate)   
@@ -252,8 +251,8 @@ github.com/docker/go-connections                                              v0
 github.com/docker/go-events                                                   v0.1.0                                        go-module  (+1 duplicate)   
 github.com/docker/go-metrics                                                  v0.1.0                                        go-module  (+1 duplicate)   
 github.com/docker/go-units                                                    v0.5.0                                        go-module  (+6 duplicates)  
-github.com/docker/secrets-engine/client                                       v0.2.2                                        go-module                   
-github.com/docker/secrets-engine/x                                            v0.8.5                                        go-module                   
+github.com/docker/secrets-engine/client                                       v1.0.0                                        go-module                   
+github.com/docker/secrets-engine/secrets                                      v1.0.0                                        go-module                   
 github.com/dustin/go-humanize                                                 v1.0.1                                        go-module                   
 github.com/eiannone/keyboard                                                  v0.0.0-20220611211555-0d226195f203            go-module                   
 github.com/emicklei/go-restful/v3                                             v3.13.0                                       go-module                   
@@ -341,8 +340,9 @@ github.com/intel/goresctrl                                                    v0
 github.com/ishidawataru/sctp                                                  v0.0.0-20251114114122-19ddcbc6aae2            go-module  (+1 duplicate)   
 github.com/jmoiron/sqlx                                                       v1.4.0                                        go-module                   
 github.com/json-iterator/go                                                   v1.1.12                                       go-module                   
-github.com/klauspost/compress                                                 v1.20.0                                       go-module  (+2 duplicates)  
+github.com/klauspost/compress                                                 v1.20.0                                       go-module  (+1 duplicate)   
 github.com/klauspost/compress                                                 v1.20.2                                       go-module  (+1 duplicate)   
+github.com/klauspost/compress                                                 v1.20.5                                       go-module                   
 github.com/knqyf263/go-plugin                                                 v0.9.0                                        go-module  (+1 duplicate)   
 github.com/lestrrat-go/blackmagic                                             v1.0.4                                        go-module                   
 github.com/lestrrat-go/dsig                                                   v1.2.1                                        go-module                   
@@ -353,7 +353,7 @@ github.com/lestrrat-go/option/v2                                              v2
 github.com/mattn/go-runewidth                                                 v0.0.29                                       go-module                   
 github.com/mattn/go-runewidth                                                 v0.0.31                                       go-module                   
 github.com/mattn/go-shellwords                                                v1.0.13                                       go-module                   
-github.com/mattn/go-shellwords                                                v1.0.16                                       go-module                   
+github.com/mattn/go-shellwords                                                v1.0.17                                       go-module                   
 github.com/mdlayher/socket                                                    v0.6.0                                        go-module  (+2 duplicates)  
 github.com/mdlayher/socket                                                    v0.8.0                                        go-module                   
 github.com/mdlayher/vsock                                                     v1.3.0                                        go-module  (+3 duplicates)  
@@ -365,8 +365,7 @@ github.com/mitchellh/copystructure                                            v1
 github.com/mitchellh/go-wordwrap                                              v1.0.1                                        go-module                   
 github.com/mitchellh/reflectwalk                                              v1.0.2                                        go-module                   
 github.com/moby/buildkit                                                      v0.33.1                                       go-module                   
-github.com/moby/buildkit                                                      v0.35.0                                       go-module                   
-github.com/moby/buildkit                                                      v0.35.1                                       go-module                   
+github.com/moby/buildkit                                                      v0.35.1                                       go-module  (+1 duplicate)   
 github.com/moby/docker-image-spec                                             v1.3.1                                        go-module  (+2 duplicates)  
 github.com/moby/extensions                                                    v0.0.0-20261020100352-d2819d88bcbe            go-module                   
 github.com/moby/extensions                                                    v0.0.0-20261026144205-2b6b3bd5fa82            go-module                   
@@ -378,10 +377,10 @@ github.com/moby/moby/api                                                      v1
 github.com/moby/moby/api                                                      v1.57.0                                       go-module  (+1 duplicate)   
 github.com/moby/moby/client                                                   v0.6.0                                        go-module                   
 github.com/moby/moby/client                                                   v0.6.3                                        go-module  (+1 duplicate)   
-github.com/moby/moby/v2                                                       v2.0.0-beta.30.0.20261113133159-06db1734267b  go-module  (+1 duplicate)   
+github.com/moby/moby/v2                                                       v2.0.0-beta.31.0.20261124180305-54cd494d0b39  go-module  (+1 duplicate)   
 github.com/moby/patternmatcher                                                v0.6.1                                        go-module  (+2 duplicates)  
 github.com/moby/policy-helpers                                                v0.0.0-20261111163703-6acab594b423            go-module  (+1 duplicate)   
-github.com/moby/profiles/apparmor                                             v0.3.0                                        go-module                   
+github.com/moby/profiles/apparmor                                             v0.3.1                                        go-module                   
 github.com/moby/profiles/seccomp                                              v0.3.0                                        go-module                   
 github.com/moby/pubsub                                                        v1.0.0                                        go-module                   
 github.com/moby/spdystream                                                    v0.5.1                                        go-module  (+1 duplicate)   
@@ -398,7 +397,7 @@ github.com/moby/sys/signal                                                    v0
 github.com/moby/sys/symlink                                                   v0.3.0                                        go-module  (+2 duplicates)  
 github.com/moby/sys/user                                                      v0.4.0                                        go-module                   
 github.com/moby/sys/user                                                      v0.4.1                                        go-module  (+2 duplicates)  
-github.com/moby/sys/user                                                      v0.5.0                                        go-module                   
+github.com/moby/sys/user                                                      v0.5.1                                        go-module                   
 github.com/moby/sys/userns                                                    v0.2.1                                        go-module  (+5 duplicates)  
 github.com/moby/term                                                          v0.5.2                                        go-module  (+2 duplicates)  
 github.com/modern-go/concurrent                                               v0.0.0-20180306012644-bacd9c7ef1dd            go-module                   
@@ -543,7 +542,7 @@ go.yaml.in/yaml/v4                                                            v4
 golang.org/x/crypto                                                           v0.56.0                                       go-module                   
 golang.org/x/crypto                                                           v0.57.0                                       go-module                   
 golang.org/x/crypto                                                           v0.58.0                                       go-module  (+1 duplicate)   
-golang.org/x/mod                                                              v0.41.0                                       go-module  (+1 duplicate)   
+golang.org/x/mod                                                              v0.41.0                                       go-module                   
 golang.org/x/mod                                                              v0.42.0                                       go-module                   
 golang.org/x/mod                                                              v0.43.0                                       go-module                   
 golang.org/x/net                                                              v0.55.0                                       go-module                   
@@ -608,7 +607,7 @@ hostname                                                                      3.
 httpcore                                                                      1.0.9                                         python                      
 httplib2                                                                      0.22.0                                        python                      
 httptools                                                                     0.9.0                                         python                      
-httpx                                                                         0.28.1                                        python                      
+httpx                                                                         0.29.0                                        python                      
 hunspell-en-us                                                                1:2020.12.07-4build1                          deb                         
 i965-va-driver-shaders                                                        2.4.1-2build1                                 deb                         
 idna                                                                          3.20                                          python                      
@@ -654,9 +653,9 @@ libappstream5                                                                 1.
 libapt-pkg7.0                                                                 3.2.1ubuntu0.1                                deb                         
 libarchive13t64                                                               3.8.5-1ubuntu2.3                              deb                         
 libasan8                                                                      16-20260322-1ubuntu1                          deb                         
-libasound2-data                                                               1.2.15.3-1ubuntu1.1                           deb                         
+libasound2-data                                                               1.2.15.3-1ubuntu1.2                           deb                         
 libasound2-plugins                                                            1.2.12-2build1                                deb                         
-libasound2t64                                                                 1.2.15.3-1ubuntu1.1                           deb                         
+libasound2t64                                                                 1.2.15.3-1ubuntu1.2                           deb                         
 libaspell15                                                                   0.60.8.2-3                                    deb                         
 libassuan9                                                                    3.0.2-2build1                                 deb                         
 libasyncns0                                                                   0.8-7                                         deb                         
@@ -678,7 +677,7 @@ libavcodec62                                                                  7:
 libavutil60                                                                   7:8.0.1-3ubuntu2                              deb                         
 libayatana-ido3-0.4-0                                                         0.10.4-1build1                                deb                         
 libayatana-indicator3-7                                                       0.9.4-2                                       deb                         
-libbinutils                                                                   2.46-3ubuntu2                                 deb                         
+libbinutils                                                                   2.46-3ubuntu2.1                               deb                         
 libblkid1                                                                     2.41.3-3ubuntu2.2                             deb                         
 libblockdev-crypto3                                                           3.4.0-1                                       deb                         
 libblockdev-fs3                                                               3.4.0-1                                       deb                         
@@ -719,8 +718,8 @@ libcolord2                                                                    1.
 libcom-err2                                                                   1.47.2-3ubuntu4                               deb                         
 libcrypt1                                                                     1:4.5.1-1                                     deb                         
 libcryptsetup12                                                               2:2.8.4-1ubuntu4                              deb                         
-libctf-nobfd0                                                                 2.46-3ubuntu2                                 deb                         
-libctf0                                                                       2.46-3ubuntu2                                 deb                         
+libctf-nobfd0                                                                 2.46-3ubuntu2.1                               deb                         
+libctf0                                                                       2.46-3ubuntu2.1                               deb                         
 libcups2t64                                                                   2.4.16-1ubuntu1.3                             deb                         
 libcupsfilters2-common                                                        2.1.1-0ubuntu5                                deb                         
 libcupsfilters2t64                                                            2.1.1-0ubuntu5                                deb                         
@@ -762,7 +761,7 @@ libevdev2                                                                     1.
 libexif12                                                                     0.6.25-2ubuntu0.1                             deb                         
 libexo-2-0                                                                    4.20.0-1build1                                deb                         
 libexo-common                                                                 4.20.0-1build1                                deb                         
-libexpat1                                                                     2.7.4-1ubuntu0.2                              deb                         
+libexpat1                                                                     2.7.4-1ubuntu0.3                              deb                         
 libext2fs2t64                                                                 1.47.2-3ubuntu4                               deb                         
 libfcft4t64                                                                   3.3.2-1                                       deb                         
 libfdisk1                                                                     2.41.3-3ubuntu2.2                             deb                         
@@ -811,7 +810,7 @@ libgpg-error0                                                                 1.
 libgpgme45                                                                    2.0.1-2build1                                 deb                         
 libgpgmepp7                                                                   2.0.0-2                                       deb                         
 libgpm2                                                                       1.20.7-12build1                               deb                         
-libgprofng0                                                                   2.46-3ubuntu2                                 deb                         
+libgprofng0                                                                   2.46-3ubuntu2.1                               deb                         
 libgraphene-1.0-0                                                             1.10.8-5build1                                deb                         
 libgraphite2-3                                                                1.3.14-11ubuntu1.1                            deb                         
 libgs-common                                                                  10.06.0~dfsg-3ubuntu1.2                       deb                         
@@ -1004,7 +1003,7 @@ libsensors-config                                                             1:
 libsensors5                                                                   1:3.6.2-2build1                               deb                         
 libsepol2                                                                     3.9-2                                         deb                         
 libsfdo0                                                                      0.1.4-1                                       deb                         
-libsframe3                                                                    2.46-3ubuntu2                                 deb                         
+libsframe3                                                                    2.46-3ubuntu2.1                               deb                         
 libsharpyuv0                                                                  1.5.0-0.1build1                               deb                         
 libshine3                                                                     3.1.1-3build1                                 deb                         
 libshout3                                                                     2.4.6-1build3                                 deb                         
@@ -1020,9 +1019,9 @@ libsoup-3.0-0                                                                 3.
 libsoup-3.0-common                                                            3.6.6-1ubuntu0.3                              deb                         
 libsoxr0                                                                      0.1.3-4.1                                     deb                         
 libspectre1                                                                   0.2.12-2                                      deb                         
-libspeex1                                                                     1.2.1-3build1                                 deb                         
+libspeex1                                                                     1.2.1-3ubuntu0.26.04.1                        deb                         
 libspeexdsp1                                                                  1.2.1-3build1                                 deb                         
-libsqlite3-0                                                                  3.46.1-9ubuntu0.3                             deb                         
+libsqlite3-0                                                                  3.46.1-9ubuntu0.4                             deb                         
 libss2                                                                        1.47.2-3ubuntu4                               deb                         
 libssh2-1t64                                                                  1.11.1-1ubuntu0.26.04.4                       deb                         
 libssl3t64                                                                    3.5.5-1ubuntu3.7                              deb                         
@@ -1045,7 +1044,7 @@ libtheora1                                                                    1.
 libtheoradec2                                                                 1.2.0+dfsg-6                                  deb                         
 libtheoraenc2                                                                 1.2.0+dfsg-6                                  deb                         
 libthunarx-3-0                                                                4.20.7-1                                      deb                         
-libtiff6                                                                      4.7.0-3ubuntu5                                deb                         
+libtiff6                                                                      4.7.0-3ubuntu5.1                              deb                         
 libtinfo6                                                                     6.6+20251231-1                                deb                         
 libtirpc-common                                                               1.3.7-0.1                                     deb                         
 libtirpc3t64                                                                  1.3.7-0.1                                     deb                         
@@ -1143,7 +1142,7 @@ libxfconf-0-3                                                                 4.
 libxfixes3                                                                    1:6.0.0-2build2                               deb                         
 libxfont2                                                                     1:2.0.6-2ubuntu0.2                            deb                         
 libxft2                                                                       2.3.6-1build2                                 deb                         
-libxi6                                                                        2:1.8.2-2                                     deb                         
+libxi6                                                                        2:1.8.2-2ubuntu0.26.04.1                      deb                         
 libxinerama1                                                                  2:1.1.4-3build2                               deb                         
 libxkbcommon-dev                                                              1.13.1-1                                      deb                         
 libxkbcommon-x11-0                                                            1.13.1-1                                      deb                         
@@ -1158,7 +1157,7 @@ libxnvctrl0                                                                   51
 libxpm4                                                                       1:3.5.17-1ubuntu0.26.04.2                     deb                         
 libxpresent1                                                                  1.0.1-1build1                                 deb                         
 libxrandr2                                                                    2:1.5.4-1build1                               deb                         
-libxrender1                                                                   1:0.9.12-1build1                              deb                         
+libxrender1                                                                   1:0.9.12-1ubuntu0.26.04.1                     deb                         
 libxres1                                                                      2:1.2.1-1build2                               deb                         
 libxshmfence1                                                                 1.3.3-1build1                                 deb                         
 libxslt1.1                                                                    1.1.45-0.1                                    deb                         
@@ -1256,7 +1255,7 @@ pydantic-core                                                                 2.
 pyee                                                                          16.1.0                                        python                      
 pygobject                                                                     3.56.2                                        python                      
 pyjwt                                                                         2.10.1                                        python                      
-pylibsrtp                                                                     1.0.0                                         python                      
+pylibsrtp                                                                     1.1.0                                         python                      
 pyopenssl                                                                     26.4.0                                        python                      
 pyparsing                                                                     3.3.2                                         python                      
 python-apt                                                                    3.1.0+ubuntu1.1                               python                      
@@ -1277,13 +1276,13 @@ python3-inflect                                                               7.
 python3-jaraco.context                                                        6.0.1-2                                       deb                         
 python3-jaraco.functools                                                      4.1.0-1build1                                 deb                         
 python3-jaraco.text                                                           4.0.0-1build1                                 deb                         
-python3-jwt                                                                   2.10.1-4ubuntu1.4                             deb                         
+python3-jwt                                                                   2.10.1-4ubuntu1.5                             deb                         
 python3-launchpadlib                                                          2.1.0-1build1                                 deb                         
 python3-lazr.restfulclient                                                    0.14.6-3build1                                deb                         
 python3-lazr.uri                                                              1.0.6-7build1                                 deb                         
 python3-minimal                                                               3.14.3-0ubuntu2                               deb                         
 python3-more-itertools                                                        10.8.0-1build1                                deb                         
-python3-oauthlib                                                              3.3.1-1build1                                 deb                         
+python3-oauthlib                                                              3.3.1-1ubuntu0.1                              deb                         
 python3-pip-whl                                                               25.1.1+dfsg-1ubuntu2                          deb                         
 python3-pkg-resources                                                         78.1.1-0.1build1                              deb                         
 python3-pyparsing                                                             3.3.2-2                                       deb                         
@@ -1328,7 +1327,8 @@ sudo-common                                                                   1.
 systemd                                                                       259.9-0ubuntu0.1                              deb                         
 systemd-sysv                                                                  259.9-0ubuntu0.1                              deb                         
 sysvinit-utils                                                                3.15-5ubuntu1                                 deb                         
-tags.cncf.io/container-device-interface                                       v1.1.1                                        go-module  (+3 duplicates)  
+tags.cncf.io/container-device-interface                                       v1.1.1                                        go-module  (+2 duplicates)  
+tags.cncf.io/container-device-interface                                       v1.1.2                                        go-module                   
 tags.cncf.io/container-device-interface/specs-go                              v1.1.1                                        go-module  (+2 duplicates)  
 tar                                                                           1.35+dfsg-4ubuntu0.4                          deb                         
 thunar                                                                        4.20.7-1                                      deb                         
@@ -1343,7 +1343,7 @@ typing-extensions                                                             4.
 typing-extensions                                                             4.15.0                                        python                      
 typing-extensions                                                             4.16.0                                        python                      
 typing-inspection                                                             0.4.5                                         python                      
-tzdata                                                                        2026e-0ubuntu0.26.04.1                        deb                         
+tzdata                                                                        2026f-0ubuntu0.26.04.1                        deb                         
 ubuntu-keyring                                                                2023.11.28.1build1                            deb                         
 udev                                                                          259.9-0ubuntu0.1                              deb                         
 udisks2                                                                       2.10.91-1ubuntu2.1                            deb                         
@@ -1355,7 +1355,7 @@ uvicorn                                                                       0.
 uvloop                                                                        0.23.0                                        python                      
 vulkan-tools                                                                  1.4.341.0+dfsg1-1                             deb                         
 wadllib                                                                       2.0.0                                         python                      
-watchdog                                                                      7.1.0                                         python                      
+watchdog                                                                      7.1.1                                         python                      
 watchfiles                                                                    1.3.0                                         python                      
 websockets                                                                    17.4                                          python                      
 wheel                                                                         0.45.1                                        python                      
@@ -1415,7 +1415,7 @@ xutils                                                                        1:
 xvfb                                                                          2:21.1.22-1ubuntu1.3                          deb                         
 xwayland                                                                      2:24.1.10-1                                   deb                         
 yarl                                                                          1.25.1                                        python                      
-zip                                                                           3.0-15ubuntu3                                 deb                         
+zip                                                                           3.0-15ubuntu3.1                               deb                         
 zipp                                                                          3.19.2                                        python                      
 zipp                                                                          3.23.0                                        python                      
 zlib1g                                                                        1:1.3.dfsg+really1.3.1-1ubuntu3.2             deb                         
