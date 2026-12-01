@@ -43,7 +43,7 @@ RUN \
     ubuntu-mate-icon-themes && \
   echo "**** mate tweaks ****" && \
   sed -i \
-    's#^Exec=.*#Exec=/usr/local/bin/wrapped-chromium#g' \
+    's#^Exec=[^ ]*#Exec=/usr/local/bin/wrapped-chromium#g' \
     /usr/share/applications/chromium.desktop && \
   rm -f \
     /etc/xdg/autostart/mate-power-manager.desktop \
