@@ -96,7 +96,7 @@ RUN \
     /usr/share/applications/pcmanfm-qt.desktop && \
   echo "**** lxqt tweaks ****" && \
   sed -i \
-    's#^Exec=.*#Exec=/usr/local/bin/wrapped-chromium#g' \
+    's#^Exec=[^ ]*#Exec=/usr/local/bin/wrapped-chromium#g' \
     /usr/share/applications/chromium.desktop && \
   mv \
     /usr/bin/chromium \
