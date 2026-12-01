@@ -50,7 +50,7 @@ RUN \
     zip && \
   echo "**** application tweaks ****" && \
   sed -i \
-    's#^Exec=.*#Exec=/usr/local/bin/wrapped-chromium#g' \
+    's#^Exec=[^ ]*#Exec=/usr/local/bin/wrapped-chromium#g' \
     /usr/share/applications/chromium-browser.desktop && \
   echo "**** mate tweaks ****" && \
   rm -f \
