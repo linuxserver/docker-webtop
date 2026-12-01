@@ -53,7 +53,7 @@ RUN \
     /usr/bin/ && \
   echo "**** application tweaks ****" && \
   sed -i \
-    's#^Exec=.*#Exec=/usr/local/bin/wrapped-chromium#g' \
+    's#^Exec=[^ ]*#Exec=/usr/local/bin/wrapped-chromium#g' \
     /usr/share/applications/chromium-browser.desktop && \
   setcap -r \
     /usr/sbin/kwin_wayland && \
