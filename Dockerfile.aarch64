@@ -41,7 +41,7 @@ RUN \
     zip && \
   echo "**** xfce tweaks ****" && \
   sed -i \
-    's#^Exec=.*#Exec=/usr/local/bin/wrapped-chromium#g' \
+    's#^Exec=[^ ]*#Exec=/usr/local/bin/wrapped-chromium#g' \
     /usr/share/applications/chromium.desktop && \
   mv \
     /usr/bin/exo-open \
