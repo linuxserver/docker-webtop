@@ -21,6 +21,7 @@ RUN \
     atril \
     chromium \
     gvfs \
+    labwc \
     mousepad \
     pavucontrol \
     ristretto \
@@ -33,7 +34,10 @@ RUN \
     xfce4-pulseaudio-plugin \
     xfce4-screenshooter \
     xfce4-taskmanager \
+    xorg-xwayland \
     zip && \
+  echo "**** drop labwc file caps, containers do not grant CAP_SYS_NICE ****" && \
+  setcap -r /usr/bin/labwc && \
   echo "**** xfce tweaks ****" && \
   sed -i \
     's#^Exec=[^ ]*#Exec=/usr/local/bin/wrapped-chromium#g' \
