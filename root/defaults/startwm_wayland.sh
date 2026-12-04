@@ -1,5 +1,13 @@
 #!/bin/bash
 
+# the desktop owns its cursor and Qt theme, not the base defaults
+unset XCURSOR_THEME
+
+# the session runs on its own Xwayland on :1
+export DISPLAY=:1
+export XDG_SESSION_TYPE=x11
+unset WAYLAND_DISPLAY
+
 # Disable compositing and screen locking
 if [ ! -f $HOME/.config/kwinrc ]; then
   kwriteconfig6 --file $HOME/.config/kwinrc --group Compositing --key Enabled false

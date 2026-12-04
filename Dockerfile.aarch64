@@ -7,7 +7,8 @@ LABEL build_version="Linuxserver.io version:- ${VERSION} Build-date:- ${BUILD_DA
 LABEL maintainer="thelamer"
 
 # title
-ENV TITLE="Debian KDE"
+ENV TITLE="Debian KDE" \
+    QT_QPA_PLATFORMTHEME=kde
 
 RUN \
   echo "**** add icon ****" && \
@@ -36,7 +37,9 @@ RUN \
     plasma-workspace \
     qml-module-qt-labs-platform \
     systemsettings \
-    xserver-xorg-input-libinput && \
+    xserver-xorg-input-libinput \
+    xsettingsd \
+    xwayland && \
   echo "**** application tweaks ****" && \
   sed -i \
     's#^Exec=[^ ]*#Exec=/usr/local/bin/wrapped-chromium#g' \
