@@ -40,7 +40,8 @@ RUN \
     ubuntu-mate-artwork \
     ubuntu-mate-default-settings \
     ubuntu-mate-desktop \
-    ubuntu-mate-icon-themes && \
+    ubuntu-mate-icon-themes \
+    xwayland && \
   echo "**** mate tweaks ****" && \
   sed -i \
     's#^Exec=[^ ]*#Exec=/usr/local/bin/wrapped-chromium#g' \
