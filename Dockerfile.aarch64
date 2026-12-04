@@ -9,7 +9,8 @@ LABEL maintainer="thelamer"
 
 # title
 ENV TITLE="Arch KDE" \
-    PIXELFLUX_WAYLAND=true
+    PIXELFLUX_WAYLAND=true \
+    QT_QPA_PLATFORMTHEME=kde
 
 RUN \
   echo "**** add icon ****" && \
@@ -17,7 +18,7 @@ RUN \
     /usr/share/selkies/www/icon.png \
     https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/webtop-logo.png && \
   echo "**** install packages ****" && \
-  pacman -Sy --noconfirm --needed \
+  pacman -Sy --noconfirm --needed --overwrite '/usr/share/wallpapers/*' \
     aurorae \
     cargo \
     chromium \
@@ -34,7 +35,9 @@ RUN \
     xdg-desktop-portal \
     xdg-desktop-portal-kde \
     xdg-user-dirs \
-    xorg-xhost && \
+    xorg-xhost \
+    xorg-xwayland \
+    xsettingsd && \
   cargo install \
     wl-clipboard-rs-tools && \
   echo "**** replace wl-clipboard with rust ****" && \
