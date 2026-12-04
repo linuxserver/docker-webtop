@@ -7,8 +7,7 @@ LABEL build_version="Linuxserver.io version:- ${VERSION} Build-date:- ${BUILD_DA
 LABEL maintainer="thelamer"
 
 # title
-ENV TITLE="Fedora i3" \
-    SELKIES_WAYLAND_SOCKET_INDEX=2
+ENV TITLE="Fedora i3"
 
 RUN \
   echo "**** add icon ****" && \
@@ -25,7 +24,9 @@ RUN \
     st \
     sway \
     swaybg \
-    sway-wallpapers && \
+    sway-wallpapers \
+    xorg-x11-server-Xwayland \
+    xsettingsd && \
   echo "**** application tweaks ****" && \
   mv \
     /usr/bin/chromium-browser \

@@ -1,0 +1,21 @@
+#!/usr/bin/with-contenv bash
+# shellcheck shell=bash
+
+# x11 sessions without a settings daemon of their own get xsettingsd
+if [[ "${PIXELFLUX_WAYLAND,,}" == "true" ]]; then
+    sleep infinity
+fi
+
+# create default xsettings
+if [[ ! -f "${HOME}/.xsettingsd" ]]; then
+    echo "Xft/DPI 98304" > "${HOME}/.xsettingsd"
+fi
+lsiown abc:abc "${HOME}/.xsettingsd"
+
+# wait for the X server
+until s6-setuidgid abc xset q > /dev/null 2>&1; do
+    sleep .5
+done
+
+exec s6-setuidgid abc \
+    xsettingsd
