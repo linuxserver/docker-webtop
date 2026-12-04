@@ -49,6 +49,7 @@ RUN \
     xfdesktop \
     xfwm4 \
     xfwm4-themes \
+    xorg-x11-server-Xwayland \
     zip && \
   echo "**** xfce tweaks ****" && \
   sed -i \
