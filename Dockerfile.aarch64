@@ -7,8 +7,7 @@ LABEL build_version="Linuxserver.io version:- ${VERSION} Build-date:- ${BUILD_DA
 LABEL maintainer="thelamer"
 
 # title
-ENV TITLE="Debian i3" \
-    SELKIES_WAYLAND_SOCKET_INDEX=2
+ENV TITLE="Debian i3"
 
 RUN \
   echo "**** add icon ****" && \
@@ -23,9 +22,12 @@ RUN \
     chromium-l10n \
     i3 \
     i3-wm \
+    stterm \
     sway \
     swaybg \
-    sway-backgrounds && \
+    sway-backgrounds \
+    xsettingsd \
+    xwayland && \
   echo "**** application tweaks ****" && \
   mv \
     /usr/bin/chromium \
