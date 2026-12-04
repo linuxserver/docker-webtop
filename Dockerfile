@@ -23,6 +23,7 @@ RUN \
     atril \
     chromium \
     gvfs \
+    labwc \
     mousepad \
     pavucontrol \
     ristretto \
@@ -38,6 +39,7 @@ RUN \
     xfce4-terminal \
     xubuntu-default-settings \
     xubuntu-icon-theme \
+    xwayland \
     zip && \
   echo "**** xfce tweaks ****" && \
   sed -i \

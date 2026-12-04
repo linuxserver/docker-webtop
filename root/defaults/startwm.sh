@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# the desktop owns its cursor and Qt theme, not the base defaults
+unset XCURSOR_THEME QT_QPA_PLATFORMTHEME
+
 # Default settings
 if [ ! -d "${HOME}"/.config/xfce4/xfconf/xfce-perchannel-xml ]; then
   mkdir -p "${HOME}"/.config/xfce4/xfconf/xfce-perchannel-xml

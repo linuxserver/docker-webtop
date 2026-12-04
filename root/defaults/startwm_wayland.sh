@@ -1,5 +1,8 @@
 #!/usr/bin/with-contenv bash
 
+# the desktop owns its cursor and Qt theme, not the base defaults
+unset XCURSOR_THEME QT_QPA_PLATFORMTHEME
+
 # Purge default labwc config
 rm -Rf $HOME/.config/labwc
 
