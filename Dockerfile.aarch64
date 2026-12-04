@@ -10,7 +10,8 @@ ARG DEBIAN_FRONTEND="noninteractive"
 
 # title
 ENV TITLE="Ubuntu KDE" \
-    PIXELFLUX_WAYLAND=true
+    PIXELFLUX_WAYLAND=true \
+    QT_QPA_PLATFORMTHEME=kde
 
 RUN \
   echo "**** add icon ****" && \
@@ -52,7 +53,9 @@ RUN \
     systemsettings \
     wireplumber \
     xdg-desktop-portal \
-    xdg-desktop-portal-kde && \
+    xdg-desktop-portal-kde \
+    xsettingsd \
+    xwayland && \
   cargo install \
     wl-clipboard-rs-tools && \
   echo "**** replace wl-clipboard with rust ****" && \

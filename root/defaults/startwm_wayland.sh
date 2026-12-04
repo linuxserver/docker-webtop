@@ -1,4 +1,7 @@
 #!/bin/bash
+
+# the desktop owns its cursor and Qt theme, not the base defaults
+unset XCURSOR_THEME
 ulimit -c 0
 
 # Disable compositing and screen locking
@@ -126,14 +129,17 @@ start_session() {
   done
   export WAYLAND_DISPLAY=wayland-0
   dbus-update-activation-environment --all
-  pipewire &
-  for _ in $(seq 1 100); do
-    if [ -S "${XDG_RUNTIME_DIR}/pipewire-0" ]; then
-      break
-    fi
-    sleep 0.1
-  done
-  LD_PRELOAD= wireplumber &
+  # selkies runs pipewire and wireplumber when the image ships them, only start them where it did not
+  if [ ! -S "${XDG_RUNTIME_DIR}/pipewire-0" ]; then
+    pipewire &
+    for _ in $(seq 1 100); do
+      if [ -S "${XDG_RUNTIME_DIR}/pipewire-0" ]; then
+        break
+      fi
+      sleep 0.1
+    done
+    LD_PRELOAD= wireplumber &
+  fi
   kcminit_startup
   kded6 &
   if [ "${PELORUS,,}" == "true" ]; then
