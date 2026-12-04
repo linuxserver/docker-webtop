@@ -7,8 +7,7 @@ LABEL build_version="Linuxserver.io version:- ${VERSION} Build-date:- ${BUILD_DA
 LABEL maintainer="thelamer"
 
 # title
-ENV TITLE="Arch i3" \
-    SELKIES_WAYLAND_SOCKET_INDEX=2
+ENV TITLE="Arch i3"
 
 RUN \
   echo "**** add icon ****" && \
@@ -22,7 +21,9 @@ RUN \
     i3status \
     sway \
     swaybg \
-    xfce4-terminal && \
+    xfce4-terminal \
+    xorg-xwayland \
+    xsettingsd && \
   echo "**** application tweaks ****" && \
   mv \
     /usr/bin/chromium \
