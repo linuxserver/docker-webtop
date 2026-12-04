@@ -37,6 +37,7 @@ RUN \
     ttf-liberation \
     unzip \
     xdg-user-dirs \
+    xorg-xwayland \
     zip && \
   echo "**** application tweaks ****" && \
   sed -i \
