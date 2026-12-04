@@ -8,8 +8,7 @@ LABEL build_version="Linuxserver.io version:- ${VERSION} Build-date:- ${BUILD_DA
 LABEL maintainer="thelamer"
 
 # title
-ENV TITLE="Alpine i3" \
-    SELKIES_WAYLAND_SOCKET_INDEX=2
+ENV TITLE="Alpine i3"
 
 RUN \
   echo "**** add icon ****" && \
@@ -25,7 +24,9 @@ RUN \
     st \
     sway \
     swaybg \
-    util-linux-misc && \
+    util-linux-misc \
+    xsettingsd \
+    xwayland && \
   echo "**** application tweaks ****" && \
   ln -s \
     /usr/bin/st \
