@@ -15,7 +15,7 @@ available_architectures:
 # development version
 development_versions: true
 development_versions_items:
-  - {tag: "latest", desc: "Transition to alpine-xfce please!"}
+  - {tag: "latest", desc: "Selkies Ubuntu"}
   - {tag: "alpine-i3", desc: "i3 Alpine *Wayland Support"}
   - {tag: "alpine-kde", desc: "KDE Alpine *Wayland Only"}
   - {tag: "alpine-mate", desc: "MATE Alpine"}
@@ -55,8 +55,6 @@ show_nvidia: true
 # application setup block
 app_setup_block_enabled: true
 app_setup_block: |
-
-  # The latest tag will be transitioning to Ubuntu and Selkies Desktop, please migrate to the alpine-xfce tag.
 
   The application can be accessed at:
 
@@ -134,6 +132,7 @@ init_diagram: |
   "webtop:latest" <- Base Images
 # changelog
 changelogs:
+  - {date: "04.12.26:", desc: "Rebase latest to Ubuntu with Selkies 2.3.0, previous image is alpine-xfce."}
   - {date: "01.12.26:", desc: "Fix Chromium desktop entries dropping launch arguments. Pass saved language to KDE Wayland sessions."}
   - {date: "16.11.26:", desc: "Announce transition of latest tag to alpine-xfce."}
   - {date: "02.10.26:", desc: "Quality of life upgrades for KDE, MATE, and Xfce. Install base packages for flavors initialize KDE sessions properly."}
