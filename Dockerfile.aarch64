@@ -46,6 +46,7 @@ RUN \
     xfconf \
     xfdesktop4 \
     xfwm4 \
+    xwayland \
     zip && \
   echo "**** xfce tweaks ****" && \
   sed -i \
