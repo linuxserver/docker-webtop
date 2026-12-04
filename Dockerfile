@@ -27,6 +27,7 @@ RUN \
     unzip \
     util-linux-misc \
     xdg-user-dirs \
+    xwayland \
     zip && \
   echo "**** mate tweaks ****" && \
   sed -i \
