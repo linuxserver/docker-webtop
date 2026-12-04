@@ -40,6 +40,7 @@ RUN \
     pluma \
     unzip \
     xdg-user-dirs \
+    xwayland \
     zip && \
   echo "**** application tweaks ****" && \
   sed -i \
