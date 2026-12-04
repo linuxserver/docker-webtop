@@ -47,6 +47,7 @@ RUN \
     pluma \
     unzip \
     xdg-user-dirs \
+    xorg-x11-server-Xwayland \
     zip && \
   echo "**** application tweaks ****" && \
   sed -i \
