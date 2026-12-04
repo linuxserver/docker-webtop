@@ -25,6 +25,7 @@ RUN \
     atril \
     chromium \
     gvfs \
+    labwc \
     mousepad \
     pavucontrol \
     ristretto \
@@ -39,6 +40,7 @@ RUN \
     xfce4-screenshooter \
     xfce4-taskmanager \
     xfce4-terminal \
+    xwayland \
     zip && \
   echo "**** xfce-tweaks ****" && \
   mv \
