@@ -7,8 +7,7 @@ LABEL build_version="Linuxserver.io version:- ${VERSION} Build-date:- ${BUILD_DA
 LABEL maintainer="thelamer"
 
 # title
-ENV TITLE="Ubuntu i3" \
-    SELKIES_WAYLAND_SOCKET_INDEX=2
+ENV TITLE="Ubuntu i3"
 
 RUN \
   echo "**** add icon ****" && \
@@ -26,7 +25,9 @@ RUN \
     stterm \
     sway \
     sway-backgrounds \
-    swaybg && \
+    swaybg \
+    xsettingsd \
+    xwayland && \
   echo "**** application tweaks ****" && \
   update-alternatives --set \
     x-terminal-emulator \

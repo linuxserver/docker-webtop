@@ -1,4 +1,7 @@
 #!/bin/bash
+
+# the desktop owns its cursor and Qt theme, not the base defaults
+unset XCURSOR_THEME QT_QPA_PLATFORMTHEME
 ulimit -c 0
 
 setterm blank 0
