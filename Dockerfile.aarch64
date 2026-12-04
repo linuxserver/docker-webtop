@@ -33,6 +33,7 @@ RUN \
     gvfs \
     gvfs-daemons \
     kimageformat6-plugins \
+    labwc \
     layer-shell-qt \
     libgtk-3-common \
     libqt6multimedia6 \
@@ -59,6 +60,7 @@ RUN \
     lxqt-session-l10n \
     obconf-qt \
     obconf-qt-l10n \
+    openbox \
     pavucontrol-qt \
     pcmanfm-qt \
     pcmanfm-qt-l10n \
@@ -67,33 +69,9 @@ RUN \
     qt6-wayland \
     qterminal \
     qterminal-l10n \
-    xdg-desktop-portal-lxqt && \
-  echo "**** selkies theme ****" && \
-  mkdir -p \
-    /tmp/theme \
-    /usr/share/lxqt/themes/selkies \
-    /usr/share/themes/Selkies/openbox-3 \
-    /usr/share/qtermwidget6/color-schemes && \
-  curl -o \
-    /tmp/selkies.tar.gz -L \
-    "https://github.com/selkies-project/selkies/archive/refs/heads/main.tar.gz" && \
-  tar xf \
-    /tmp/selkies.tar.gz -C \
-    /tmp/theme --strip-components=4 --wildcards '*/addons/desktop/theme/*' && \
-  cp -a /tmp/theme/lxqt/. /usr/share/lxqt/themes/selkies/ && \
-  cp -a /tmp/theme/openbox/. /usr/share/themes/Selkies/openbox-3/ && \
-  cp /tmp/theme/qterminal/Selkies.colorscheme /usr/share/qtermwidget6/color-schemes/ && \
-  sed -i \
-    -e '0,/<name>[^<]*<\/name>/s||<name>Selkies</name>|' \
-    -e 's|<titleLayout>NLMC</titleLayout>|<titleLayout>NLIMC</titleLayout>|' \
-    /etc/xdg/openbox/rc.xml && \
-  sed -i \
-    -e 's|<name>Clearlooks</name>|<name>Selkies</name>|' \
-    -e 's|<cornerRadius>8</cornerRadius>|&\n    <dropShadows>yes</dropShadows>|' \
-    /defaults/labwc.xml && \
-  sed -i \
-    's|^Icon=.*|Icon=/usr/share/lxqt/themes/selkies/filemanager.svg|' \
-    /usr/share/applications/pcmanfm-qt.desktop && \
+    xdg-desktop-portal-lxqt \
+    xsettingsd \
+    xwayland && \
   echo "**** lxqt tweaks ****" && \
   sed -i \
     's#^Exec=[^ ]*#Exec=/usr/local/bin/wrapped-chromium#g' \

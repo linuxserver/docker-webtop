@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# the desktop owns its cursor and Qt theme, not the base defaults
+unset XCURSOR_THEME
+
 # Start DE
 ulimit -c 0
 export XCURSOR_THEME=breeze
