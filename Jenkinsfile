@@ -19,24 +19,24 @@ pipeline {
     DOCKERHUB_TOKEN=credentials('docker-hub-ci-pat')
     QUAYIO_API_TOKEN=credentials('quayio-repo-api-token')
     GIT_SIGNING_KEY=credentials('484fbca6-9a4f-455e-b9e3-97ac98785f5f')
-    BUILD_VERSION_ARG = 'XFCE_VERSION'
+    BUILD_VERSION_ARG = 'OS_VERSION'
     LS_USER = 'linuxserver'
     LS_REPO = 'docker-webtop'
     CONTAINER_NAME = 'webtop'
     DOCKERHUB_IMAGE = 'linuxserver/webtop'
     DEV_DOCKERHUB_IMAGE = 'lsiodev/webtop'
     PR_DOCKERHUB_IMAGE = 'lspipepr/webtop'
-    DIST_IMAGE = 'alpine'
-    MULTIARCH = 'true'
-    CI = 'true'
-    CI_WEB = 'true'
-    CI_PORT = '3001'
-    CI_SSL = 'true'
-    CI_DELAY = '60'
-    CI_WEB_SCREENSHOT_DELAY = '30'
-    CI_DOCKERENV = 'TZ=US/Pacific'
-    CI_AUTH = 'user:password'
-    CI_WEBPATH = ''
+    DIST_IMAGE = 'ubuntu'
+    MULTIARCH='true'
+    CI='true'
+    CI_WEB='true'
+    CI_PORT='3001'
+    CI_SSL='true'
+    CI_DELAY='120'
+    CI_WEB_SCREENSHOT_DELAY='30'
+    CI_DOCKERENV='TZ=US/Pacific'
+    CI_AUTH='user:password'
+    CI_WEBPATH=''
   }
   stages {
     stage("Set git config"){
