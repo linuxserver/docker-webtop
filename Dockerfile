@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM ghcr.io/linuxserver/baseimage-selkies:alpine324
+FROM ghcr.io/linuxserver/baseimage-selkies:alpine325
 
 # set version label
 ARG BUILD_DATE
@@ -66,11 +66,12 @@ RUN \
     /config/.cargo \
     /config/.cache \
     /etc/xdg/autostart/* \
+    /etc/xdg/Xwayland-session.d/00-pulseaudio-x11 \
     /tmp/*
 
 # add local files
 COPY /root /
-COPY --from=ghcr.io/linuxserver/selkies-layers:amd64-alpine324-kwin / /
+COPY --from=ghcr.io/linuxserver/selkies-layers:amd64-alpine325-kwin / /
 
 # ports and volumes
 EXPOSE 3001
