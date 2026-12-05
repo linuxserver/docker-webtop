@@ -60,7 +60,7 @@ This image provides various versions that are available via tags. Please read th
 
 | Tag | Available | Description |
 | :----: | :----: |--- |
-| latest | ✅ | Transition to alpine-xfce please! |
+| latest | ✅ | Selkies Ubuntu |
 | alpine-i3 | ✅ | i3 Alpine *Wayland Support |
 | alpine-kde | ✅ | KDE Alpine *Wayland Only |
 | alpine-mate | ✅ | MATE Alpine |
@@ -85,8 +85,6 @@ This image provides various versions that are available via tags. Please read th
 | dev | ✅ | Selkies Ubuntu *Current Selkies Development Head |
 
 ## Application Setup
-
-# The latest tag will be transitioning to Ubuntu and Selkies Desktop, please migrate to the alpine-xfce tag.
 
 The application can be accessed at:
 
@@ -389,6 +387,7 @@ Once registered you can define the dockerfile to use with `-f Dockerfile.aarch64
 
 ## Versions
 
+* **04.12.26:** - Rebase latest to Ubuntu with Selkies 2.3.0, previous image is alpine-xfce.
 * **01.12.26:** - Fix Chromium desktop entries dropping launch arguments. Pass saved language to KDE Wayland sessions.
 * **16.11.26:** - Announce transition of latest tag to alpine-xfce.
 * **02.10.26:** - Quality of life upgrades for KDE, MATE, and Xfce. Install base packages for flavors initialize KDE sessions properly.
