@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM ghcr.io/linuxserver/baseimage-selkies:fedora44
+FROM ghcr.io/linuxserver/baseimage-selkies:fedora45
 
 # set version label
 ARG BUILD_DATE
@@ -84,7 +84,7 @@ RUN \
 
 # add local files
 COPY /root /
-COPY --from=ghcr.io/linuxserver/selkies-layers:amd64-fedora44-kwin / /
+COPY --from=ghcr.io/linuxserver/selkies-layers:amd64-fedora45-kwin / /
 
 # ports and volumes
 EXPOSE 3001
