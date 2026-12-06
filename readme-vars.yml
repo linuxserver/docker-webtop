@@ -109,6 +109,7 @@ init_diagram: |
   "webtop:latest" <- Base Images
 # changelog
 changelogs:
+  - {date: "06.12.26:", desc: "Rebase Alpine images to 3.25."}
   - {date: "04.12.26:", desc: "Rebase latest to Ubuntu with Selkies 2.3.0, previous image is alpine-xfce."}
   - {date: "01.12.26:", desc: "Fix Chromium desktop entries dropping launch arguments. Pass saved language to KDE Wayland sessions."}
   - {date: "16.11.26:", desc: "Announce transition of latest tag to alpine-xfce."}
