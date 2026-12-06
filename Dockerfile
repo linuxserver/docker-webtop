@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM ghcr.io/linuxserver/baseimage-selkies:alpine324
+FROM ghcr.io/linuxserver/baseimage-selkies:alpine325
 
 # set version label
 ARG BUILD_DATE
