@@ -118,16 +118,23 @@ kbuildsycoca6
 
 # Plasma session init function
 start_session() {
-  # Compositor, nested in selkies on wayland-1, provides wayland-0 and :1
-  WAYLAND_DISPLAY=wayland-1 python3 /kwin-xwayland.py &
+  # Compositor, nested in selkies on wayland-1, provides the first free
+  # wayland-<n> application socket and :1
+  local socket_index=0
+  local kwin_socket="wayland-${socket_index}"
+  while [ -e "${XDG_RUNTIME_DIR}/${kwin_socket}" ] || [ -e "${XDG_RUNTIME_DIR}/${kwin_socket}.lock" ]; do
+    socket_index=$((socket_index + 1))
+    kwin_socket="wayland-${socket_index}"
+  done
+  WAYLAND_DISPLAY=wayland-1 python3 /kwin-xwayland.py "${kwin_socket}" &
   KWIN_PID=$!
   for _ in $(seq 1 100); do
-    if [ -S "${XDG_RUNTIME_DIR}/wayland-0" ]; then
+    if [ -S "${XDG_RUNTIME_DIR}/${kwin_socket}" ]; then
       break
     fi
     sleep 0.1
   done
-  export WAYLAND_DISPLAY=wayland-0
+  export WAYLAND_DISPLAY="${kwin_socket}"
   dbus-update-activation-environment --all
   # selkies runs pipewire and wireplumber when the image ships them, only start them where it did not
   if [ ! -S "${XDG_RUNTIME_DIR}/pipewire-0" ]; then
