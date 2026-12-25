@@ -9,4 +9,4 @@ setterm blank 0
 setterm powerdown 0
 
 # Start DE
-WAYLAND_DISPLAY=wayland-1 exec dbus-launch --exit-with-session /usr/bin/sway > /dev/null 2>&1
+WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}" exec dbus-launch --exit-with-session /usr/bin/sway > /dev/null 2>&1
