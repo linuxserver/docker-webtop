@@ -10,4 +10,4 @@ if [ ! -d "${HOME}"/.config/xfce4/xfconf/xfce-perchannel-xml ]; then
 fi
 
 # Start DE
-dbus-launch /usr/bin/xfce4-session > /dev/null 2>&1
+exec dbus-launch --exit-with-session /usr/bin/xfce4-session > /dev/null 2>&1
