@@ -116,22 +116,72 @@ export XDG_CONFIG_DIRS="${HOME}/.config/kdedefaults:${XDG_CONFIG_DIRS:-/etc/xdg}
 # Setup application DB
 kbuildsycoca6
 
+export SELKIES_WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}"
+
 # Plasma session init function
 start_session() {
-  # Compositor, nested in selkies on wayland-1, provides wayland-0 and :1
-  WAYLAND_DISPLAY=wayland-1 python3 /kwin-xwayland.py &
+  PIDS=()
+  KWIN_PID=""
+  PLASMA_PID=""
+  KWIN_SOCKET=""
+  SOCKET_INDEX=0
+
+  cleanup() {
+    trap - EXIT INT TERM HUP
+    if [ "${#PIDS[@]}" -gt 0 ]; then
+      for pid in "${PIDS[@]}"; do
+        kill "${pid}" 2>/dev/null || true
+      done
+      for _ in $(seq 1 50); do
+        local alive=0
+        for pid in "${PIDS[@]}"; do
+          if kill -0 "${pid}" 2>/dev/null; then
+            alive=1
+            break
+          fi
+        done
+        [ "${alive}" -eq 0 ] && break
+        sleep 0.1
+      done
+      for pid in "${PIDS[@]}"; do
+        kill -9 "${pid}" 2>/dev/null || true
+      done
+      wait "${PIDS[@]}" 2>/dev/null || true
+    fi
+    if [ -n "${KWIN_PID}" ] && ! kill -0 "${KWIN_PID}" 2>/dev/null && [ -n "${KWIN_SOCKET}" ]; then
+      rm -f "${XDG_RUNTIME_DIR}/${KWIN_SOCKET}" "${XDG_RUNTIME_DIR}/${KWIN_SOCKET}.lock"
+    fi
+  }
+  trap cleanup EXIT
+  trap 'exit 143' INT TERM HUP
+
+  # Compositor, nested in selkies, provides a free wayland socket and :1
+  KWIN_SOCKET="wayland-${SOCKET_INDEX}"
+  while [ "${KWIN_SOCKET}" = "${SELKIES_WAYLAND_DISPLAY}" ] || [ -e "${XDG_RUNTIME_DIR}/${KWIN_SOCKET}" ] || [ -e "${XDG_RUNTIME_DIR}/${KWIN_SOCKET}.lock" ]; do
+    SOCKET_INDEX=$((SOCKET_INDEX + 1))
+    KWIN_SOCKET="wayland-${SOCKET_INDEX}"
+  done
+  WAYLAND_DISPLAY="${SELKIES_WAYLAND_DISPLAY}" python3 /kwin-xwayland.py "${KWIN_SOCKET}" &
   KWIN_PID=$!
+  PIDS+=("${KWIN_PID}")
   for _ in $(seq 1 100); do
-    if [ -S "${XDG_RUNTIME_DIR}/wayland-0" ]; then
+    if ! kill -0 "${KWIN_PID}" 2>/dev/null; then
+      return 1
+    fi
+    if [ -S "${XDG_RUNTIME_DIR}/${KWIN_SOCKET}" ]; then
       break
     fi
     sleep 0.1
   done
-  export WAYLAND_DISPLAY=wayland-0
+  if [ ! -S "${XDG_RUNTIME_DIR}/${KWIN_SOCKET}" ]; then
+    return 1
+  fi
+  export WAYLAND_DISPLAY="${KWIN_SOCKET}"
   dbus-update-activation-environment --all
   # selkies runs pipewire and wireplumber when the image ships them, only start them where it did not
   if [ ! -S "${XDG_RUNTIME_DIR}/pipewire-0" ]; then
     pipewire &
+    PIDS+=($!)
     for _ in $(seq 1 100); do
       if [ -S "${XDG_RUNTIME_DIR}/pipewire-0" ]; then
         break
@@ -139,19 +189,27 @@ start_session() {
       sleep 0.1
     done
     LD_PRELOAD= wireplumber &
+    PIDS+=($!)
   fi
   kcminit_startup
   kded6 &
+  PIDS+=($!)
   if [ "${PELORUS,,}" == "true" ]; then
     dbus-send --session --dest=org.a11y.Bus --type=method_call \
       --print-reply /org/a11y/bus org.freedesktop.DBus.Properties.Set \
       string:org.a11y.Status string:IsEnabled variant:boolean:true 2>/dev/null || true
     pelorus &
+    PIDS+=($!)
   fi
   xembedsniproxy &
+  PIDS+=($!)
   plasmashell &
   PLASMA_PID=$!
+  PIDS+=("${PLASMA_PID}")
   for _ in $(seq 1 300); do
+    if ! kill -0 "${KWIN_PID}" 2>/dev/null || ! kill -0 "${PLASMA_PID}" 2>/dev/null; then
+      return 1
+    fi
     if dbus-send --session --print-reply --dest=org.freedesktop.DBus \
       /org/freedesktop/DBus org.freedesktop.DBus.NameHasOwner \
       string:org.kde.plasmashell 2>/dev/null | grep -q true; then
@@ -161,6 +219,7 @@ start_session() {
   done
   xdg-user-dirs-update
   gmenudbusmenuproxy &
+  PIDS+=($!)
   xhost +si:localuser:root
   for ENTRY in "${HOME}"/.config/autostart/*.desktop; do
     if [ ! -f "${ENTRY}" ] || grep -q "^Hidden=true" "${ENTRY}"; then
@@ -171,7 +230,6 @@ start_session() {
       bash -c "${ENTRY_CMD}" &
     fi
   done
-  wait "${PLASMA_PID}"
-  kill "${KWIN_PID}"
+  wait -n "${KWIN_PID}" "${PLASMA_PID}"
 }
-dbus-run-session bash -c "$(declare -f start_session); start_session" > /dev/null 2>&1
+exec dbus-run-session bash -c "$(declare -f start_session); start_session" > /dev/null 2>&1
